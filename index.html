@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mert Bilgin — Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #f5f5f7;
+      --gray: #6e6e73;
+      --gray-light: #a1a1a6;
+      --bg: #000;
+      --surface: #111;
+      --surface2: #1c1c1e;
+      --accent: #2997ff;
+      --accent2: #30d158;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 60%, rgba(41,151,255,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(48,209,88,0.06) 0%, transparent 60%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-title .accent { color: var(--accent); }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      color: var(--gray-light);
+      max-width: 600px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 980px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1a7fce; transform: scale(1.03); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); transform: scale(1.03); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gray), transparent);
+      animation: scrollPulse 2s 1.4s infinite;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 120px 2rem; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 480px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface2);
+    }
+
+    .about-visual-inner {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(135deg, rgba(41,151,255,0.15) 0%, transparent 60%),
+        linear-gradient(225deg, rgba(48,209,88,0.08) 0%, transparent 60%),
+        var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .about-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .about-stat {
+      padding: 1.2rem;
+      background: var(--surface2);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .about-stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .about-stat-label {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 0.2rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-section { background: var(--bg); }
+
+    .projects-header {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+
+    .projects-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(.25,.46,.45,.94), border-color 0.3s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.16);
+    }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+
+    .project-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    .project-visual-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      transition: transform 0.6s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    .project-card:hover .project-visual-bg { transform: scale(1.04); }
+
+    .project-content {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 980px;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag-blue { background: rgba(41,151,255,0.15); color: var(--accent); }
+    .tag-green { background: rgba(48,209,88,0.15); color: var(--accent2); }
+    .tag-orange { background: rgba(255,159,10,0.15); color: #ff9f0a; }
+    .tag-purple { background: rgba(191,90,242,0.15); color: #bf5af2; }
+
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    .project-link {
+      margin-top: 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 0.7rem; }
+
+    .project-link svg { transition: transform 0.2s; }
+    .project-link:hover svg { transform: translateX(3px); }
+
+    /* small cards row */
+    .projects-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card.small .project-visual { min-height: 220px; }
+    .project-card.small .project-visual-bg { font-size: 4rem; }
+    .project-card.small .project-content { padding: 1.8rem; }
+    .project-card.small .project-title { font-size: 1.2rem; }
+
+    /* gradient backgrounds per project */
+    .grad-arm {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2a4a 50%, #0a1628 100%);
+    }
+    .grad-drone {
+      background: linear-gradient(135deg, #0d1f0d 0%, #0f3020 50%, #0d1f0d 100%);
+    }
+    .grad-pcb {
+      background: linear-gradient(135deg, #1a0d28 0%, #2d1040 50%, #1a0d28 100%);
+    }
+    .grad-sensor {
+      background: linear-gradient(135deg, #1a1000 0%, #2d2000 50%, #1a1000 100%);
+    }
+
+    /* ── SKILLS ── */
+    .skills-section {
+      background: var(--surface);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .skills-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .skills-header { margin-bottom: 4rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-item {
+      padding: 1.5rem;
+      background: var(--surface2);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .skill-item:hover {
+      border-color: rgba(41,151,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+
+    .skill-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-sub {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { text-align: center; }
+
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-sub {
+      font-size: 1rem;
+      color: var(--gray-light);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.25,.46,.45,.94), transform 0.8s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── SHOWCASE ── */
+    .showcase-section {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: #000;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    #robotCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .showcase-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5.5rem 3rem 2.5rem;
+    }
+
+    .showcase-top { text-align: center; }
+
+    .showcase-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-top: 0.5rem;
+    }
+
+    .showcase-sub {
+      font-size: 0.82rem;
+      color: var(--gray-light);
+      margin-top: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .showcase-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      pointer-events: all;
+    }
+
+    .showcase-spec {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 980px;
+      background: rgba(0,0,0,0.5);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { height: 300px; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .projects-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">MB</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#showcase">Robot Arm</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <p class="hero-eyebrow">Electronics Engineer &amp; Maker</p>
+    <h1 class="hero-title">
+      Mert<br /><span class="accent">Bilgin</span>
+    </h1>
+    <p class="hero-sub">
+      I build machines that move, sense, and think — from custom robot arms to embedded systems that push hardware to its limits.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ROBOT ARM SHOWCASE -->
+  <section class="showcase-section" id="showcase">
+    <canvas id="robotCanvas"></canvas>
+    <div class="showcase-overlay">
+      <div class="showcase-top">
+        <p class="section-label">Featured Project</p>
+        <h2 class="showcase-title">6-DOF Robot Arm</h2>
+        <p class="showcase-sub">Inverse Kinematics · 6-Axis Precision · Real-Time Control</p>
+      </div>
+      <div class="showcase-bottom-bar">
+        <span class="showcase-spec">Repeatability ±0.12mm</span>
+        <span class="showcase-spec">Max Reach 850mm</span>
+        <span class="showcase-spec">Payload 2kg</span>
+        <a href="#projects" class="btn btn-primary" style="pointer-events:all;font-size:0.8rem;">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="background: var(--surface); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="about">
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">
+          <!-- Replace with your photo: <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;" /> -->
+          <div class="avatar-placeholder">MB</div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label reveal">About Me</p>
+        <h2 class="section-title reveal reveal-delay-1">Turning ideas into<br />real machines.</h2>
+        <p class="section-body reveal reveal-delay-2" style="margin-top:1.2rem;">
+          I'm an electronics engineer passionate about building physical systems that interact with the world. From designing PCBs to programming microcontrollers, I love the full stack — from bare metal firmware to mechanical design.
+        </p>
+        <p class="section-body reveal reveal-delay-2" style="margin-top:1rem;">
+          When I'm not soldering, I'm prototyping new mechanisms, studying control systems, or exploring the intersection of hardware and software.
+        </p>
+        <div class="about-grid reveal reveal-delay-3">
+          <div class="about-stat">
+            <div class="about-stat-num">5+</div>
+            <div class="about-stat-label">Years Building</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">12+</div>
+            <div class="about-stat-label">Projects Completed</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">3</div>
+            <div class="about-stat-label">Robot Prototypes</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">∞</div>
+            <div class="about-stat-label">Curiosity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects-section" id="projects">
+    <div class="projects-header reveal">
+      <p class="section-label">Projects</p>
+      <h2 class="section-title">Built with precision.</h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Featured project -->
+      <div class="project-card featured reveal">
+        <div class="project-visual">
+          <div class="project-visual-bg grad-arm">🦾</div>
+        </div>
+        <div class="project-content">
+          <span class="project-tag tag-blue">Robotics</span>
+          <h3 class="project-title">6-DOF Robot Arm</h3>
+          <p class="project-desc">
+            A fully custom 6-axis robot arm designed from the ground up — 3D-printed structure, custom PCB driver boards, and inverse kinematics firmware written in C++. Capable of sub-millimeter repeatability.
+          </p>
+          <a href="#" class="project-link">
+            Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Small cards -->
+      <div class="projects-row">
+        <div class="project-card small reveal reveal-delay-1">
+          <div class="project-visual">
+            <div class="project-visual-bg grad-drone">🚁</div>
+          </div>
+          <div class="project-content">
+            <span class="project-tag tag-green">UAV</span>
+            <h3 class="project-title">Custom Quadrotor</h3>
+            <p class="project-desc">
+              Self-built quadcopter with custom flight controller running a PID loop tuned from scratch.
+            </p>
+            <a href="#" class="project-link">
+              Learn more
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card small reveal reveal-delay-2">
+          <div class="project-visual">
+            <div class="project-visual-bg grad-pcb">⚡</div>
+          </div>
+          <div class="project-content">
+            <span class="project-tag tag-purple">Hardware</span>
+            <h3 class="project-title">Custom Motor Driver PCB</h3>
+            <p class="project-desc">
+              A 4-layer PCB motor driver with FOC support, designed in KiCad and manufactured in-house.
+            </p>
+            <a href="#" class="project-link">
+              Learn more
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card small reveal reveal-delay-3">
+          <div class="project-visual">
+            <div class="project-visual-bg grad-sensor">📡</div>
+          </div>
+          <div class="project-content">
+            <span class="project-tag tag-orange">Embedded</span>
+            <h3 class="project-title">Wireless Sensor Network</h3>
+            <p class="project-desc">
+              Mesh network of ESP32 nodes with custom firmware for real-time environment monitoring.
+            </p>
+            <a href="#" class="project-link">
+              Learn more
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <div class="skills-inner">
+      <div class="skills-header">
+        <p class="section-label reveal">Expertise</p>
+        <h2 class="section-title reveal reveal-delay-1">Tools of the trade.</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item reveal reveal-delay-1">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">Embedded C/C++</div>
+          <div class="skill-sub">STM32, ESP32, AVR</div>
+        </div>
+        <div class="skill-item reveal reveal-delay-2">
+          <div class="skill-icon">🖥️</div>
+          <div class="skill-name">PCB Design</div>
+          <div class="skill-sub">KiCad, Altium</div>
+        </div>
+        <div class="skill-item reveal reveal-delay-3">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">Robotics & Control</div>
+          <div class="skill-sub">ROS, PID, IK solvers</div>
+        </div>
+        <div class="skill-item reveal reveal-delay-1">
+          <div class="skill-icon">📐</div>
+          <div class="skill-name">CAD / 3D Design</div>
+          <div class="skill-sub">SolidWorks, Fusion 360</div>
+        </div>
+        <div class="skill-item reveal reveal-delay-2">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-sub">Automation, data viz</div>
+        </div>
+        <div class="skill-item reveal reveal-delay-3">
+          <div class="skill-icon">🔌</div>
+          <div class="skill-name">Power Electronics</div>
+          <div class="skill-sub">BLDC, FOC, converters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="contact-title reveal reveal-delay-1">
+        Let's build<br />something real.
+      </h2>
+      <p class="contact-sub reveal reveal-delay-2">
+        Have a project in mind? Want to collaborate or just talk hardware?<br />
+        I'm always open to new ideas.
+      </p>
+      <div class="contact-links reveal reveal-delay-3">
+        <a href="mailto:mert.bilgin1994@gmail.com" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Send Email
+        </a>
+        <a href="https://github.com/" target="_blank" class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/" target="_blank" class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Mert Bilgin. Designed with precision.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── ROBOT ARM ANIMATION ──
+    (function () {
+      const canvas = document.getElementById('robotCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      let W, H;
+
+      function resize() {
+        W = canvas.offsetWidth;
+        H = canvas.offsetHeight;
+        canvas.width  = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // arm[0] = base anchor, arm[1..5] = links
+      const arm = [
+        { len: 0,    amp: 0,    freq: 0,    phase: 0   },
+        { len: 0.20, amp: 0.30, freq: 0.22, phase: 0.0 },
+        { len: 0.16, amp: 0.50, freq: 0.31, phase: 1.9 },
+        { len: 0.12, amp: 0.60, freq: 0.41, phase: 3.4 },
+        { len: 0.09, amp: 0.50, freq: 0.52, phase: 5.2 },
+        { len: 0.06, amp: 0.38, freq: 0.63, phase: 2.8 },
+      ];
+
+      let T = 0, lastTs = null;
+      const particles = [];
+      let scanY = 0, scanDir = 1;
+
+      // IK interaction state
+      let isDragging = false;
+      let mouseTarget = null;
+      let ikBlend = 0;   // 0 = full autonomous, 1 = full IK
+      let prevPts  = null;
+
+      canvas.style.cursor = 'grab';
+
+      function getAngles(t) {
+        return arm.map((j, i) => i === 0 ? 0 : j.amp * Math.sin(t * j.freq + j.phase));
+      }
+
+      function getPositions(angles) {
+        const bx = W / 2, by = H * 0.80;
+        const pts = [{ x: bx, y: by }];
+        let cumA = -Math.PI / 2, x = bx, y = by;
+        for (let i = 1; i < arm.length; i++) {
+          cumA += angles[i];
+          x += Math.cos(cumA) * arm[i].len * H;
+          y += Math.sin(cumA) * arm[i].len * H;
+          pts.push({ x, y });
+        }
+        return pts;
+      }
+
+      // FABRIK IK solver — iteratively reaches `target` from `base`
+      function fabrik(base, lengths, target, initPts) {
+        const n = lengths.length + 1;
+        const totalLen = lengths.reduce((a, b) => a + b, 0);
+
+        // Clamp target to max reach
+        const dist = Math.hypot(target.x - base.x, target.y - base.y);
+        const tgt  = dist > totalLen * 0.96
+          ? { x: base.x + (target.x - base.x) / dist * totalLen * 0.96,
+              y: base.y + (target.y - base.y) / dist * totalLen * 0.96 }
+          : { ...target };
+
+        // Seed from previous positions (smooth) or a straight-line guess
+        let pos = initPts
+          ? initPts.map(p => ({ ...p }))
+          : (() => {
+              const dir = Math.atan2(tgt.y - base.y, tgt.x - base.x);
+              let cx = base.x, cy = base.y;
+              const p = [{ x: cx, y: cy }];
+              lengths.forEach(l => { cx += Math.cos(dir) * l; cy += Math.sin(dir) * l; p.push({ x: cx, y: cy }); });
+              return p;
+            })();
+
+        for (let iter = 0; iter < 20; iter++) {
+          // Forward pass (end → base)
+          pos[n - 1] = { ...tgt };
+          for (let i = n - 2; i >= 0; i--) {
+            const d = Math.hypot(pos[i+1].x - pos[i].x, pos[i+1].y - pos[i].y) || 1e-6;
+            const r = lengths[i] / d;
+            pos[i] = { x: pos[i+1].x + (pos[i].x - pos[i+1].x) * r,
+                       y: pos[i+1].y + (pos[i].y - pos[i+1].y) * r };
+          }
+          // Backward pass (base → end)
+          pos[0] = { ...base };
+          for (let i = 0; i < n - 1; i++) {
+            const d = Math.hypot(pos[i+1].x - pos[i].x, pos[i+1].y - pos[i].y) || 1e-6;
+            const r = lengths[i] / d;
+            pos[i+1] = { x: pos[i].x + (pos[i+1].x - pos[i].x) * r,
+                         y: pos[i].y + (pos[i+1].y - pos[i].y) * r };
+          }
+          if (Math.hypot(pos[n-1].x - tgt.x, pos[n-1].y - tgt.y) < 1.5) break;
+        }
+        return pos;
+      }
+
+      // Convert joint positions back to relative angles (for HUD readouts)
+      function positionsToAngles(pts) {
+        const a = [0];
+        let prev = -Math.PI / 2;
+        for (let i = 1; i < pts.length; i++) {
+          const abs = Math.atan2(pts[i].y - pts[i-1].y, pts[i].x - pts[i-1].x);
+          let rel = abs - prev;
+          while (rel >  Math.PI) rel -= 2 * Math.PI;
+          while (rel < -Math.PI) rel += 2 * Math.PI;
+          a.push(rel);
+          prev = abs;
+        }
+        return a;
+      }
+
+      // helper: draw a rounded rect path
+      function rRect(x, y, w, h, r) {
+        r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
+        ctx.closePath();
+      }
+
+      function drawGrid() {
+        const step = 50, maxY = H * 0.80;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(41,151,255,0.045)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, maxY); ctx.stroke(); }
+        for (let y = 0; y <= maxY; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        ctx.restore();
+      }
+
+      function drawFloor() {
+        const vpx = W / 2, vpy = H * 0.80, numR = 22, spread = W * 1.6;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(41,151,255,0.07)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= numR; i++) {
+          const px = vpx - spread / 2 + (spread / numR) * i;
+          ctx.beginPath(); ctx.moveTo(vpx, vpy); ctx.lineTo(px, H); ctx.stroke();
+        }
+        for (let i = 0; i <= 8; i++) {
+          const y = vpy + (H - vpy) * (i / 8);
+          ctx.globalAlpha = 0.04 + (i / 8) * 0.1;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+      }
+
+      function drawScan() {
+        scanY += scanDir * 0.7;
+        if (scanY > H * 0.80) { scanY = H * 0.80; scanDir = -1; }
+        if (scanY < 0) { scanY = 0; scanDir = 1; }
+        ctx.save();
+        const g = ctx.createLinearGradient(0, scanY - 18, 0, scanY + 18);
+        g.addColorStop(0, 'rgba(41,151,255,0)');
+        g.addColorStop(0.5, 'rgba(41,151,255,0.055)');
+        g.addColorStop(1, 'rgba(41,151,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, scanY - 18, W, 36);
+        ctx.strokeStyle = 'rgba(41,151,255,0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(W, scanY); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSegment(p1, p2, idx) {
+        const frac = idx / (arm.length - 2);
+        const bw = Math.max(H * 0.019 * (1 - frac * 0.55), 4);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const angle = Math.atan2(dy, dx);
+        const len = Math.hypot(dx, dy);
+        if (len < 1) return;
+
+        ctx.save();
+        ctx.translate(p1.x, p1.y);
+        ctx.rotate(angle);
+
+        // diffuse outer glow
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.shadowBlur = 40; ctx.shadowColor = '#2997ff';
+        ctx.fillStyle = '#2997ff';
+        rRect(0, -bw * 2.2, len, bw * 4.4, bw * 2.2);
+        ctx.fill();
+        ctx.restore();
+
+        // cylinder gradient body
+        const cg = ctx.createLinearGradient(0, -bw, 0, bw);
+        cg.addColorStop(0,    'rgba(0,15,45,0.96)');
+        cg.addColorStop(0.22, 'rgba(15,70,150,0.75)');
+        cg.addColorStop(0.50, 'rgba(180,220,255,0.96)');
+        cg.addColorStop(0.78, 'rgba(15,70,150,0.75)');
+        cg.addColorStop(1,    'rgba(0,15,45,0.96)');
+        ctx.save();
+        ctx.shadowBlur = 14; ctx.shadowColor = '#2997ff';
+        ctx.fillStyle = cg;
+        rRect(0, -bw, len, bw * 2, bw);
+        ctx.fill();
+        ctx.restore();
+
+        // specular highlight line
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bw * 0.6, -bw * 0.68);
+        ctx.lineTo(len - bw * 0.6, -bw * 0.68);
+        ctx.stroke();
+        ctx.restore();
+
+        // edge glow lines
+        ctx.save();
+        ctx.globalAlpha = 0.65;
+        ctx.strokeStyle = 'rgba(41,151,255,0.85)';
+        ctx.lineWidth = 1;
+        ctx.shadowBlur = 8; ctx.shadowColor = '#2997ff';
+        ctx.beginPath();
+        ctx.moveTo(0, -bw); ctx.lineTo(len, -bw);
+        ctx.moveTo(0,  bw); ctx.lineTo(len,  bw);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawJoint(pos, idx) {
+        const frac = idx / arm.length;
+        const r = Math.max(H * 0.021 * (1 - frac * 0.48), 6);
+
+        // outer halo
+        ctx.save();
+        const hg = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, r * 3.8);
+        hg.addColorStop(0,   'rgba(41,151,255,0.35)');
+        hg.addColorStop(0.4, 'rgba(41,151,255,0.12)');
+        hg.addColorStop(1,   'rgba(41,151,255,0)');
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, r * 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // rotating dashed ring
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(T * (idx % 2 === 0 ? 0.9 : -0.9));
+        ctx.strokeStyle = 'rgba(41,151,255,0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        ctx.shadowBlur = 6; ctx.shadowColor = '#2997ff';
+        ctx.beginPath(); ctx.arc(0, 0, r * 2.3, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // solid ring
+        ctx.save();
+        ctx.strokeStyle = 'rgba(41,151,255,0.9)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([]);
+        ctx.shadowBlur = 12; ctx.shadowColor = '#2997ff';
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, r * 1.45, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // filled centre
+        ctx.save();
+        const ig = ctx.createRadialGradient(pos.x - r * 0.3, pos.y - r * 0.3, 0, pos.x, pos.y, r);
+        ig.addColorStop(0, '#ffffff');
+        ig.addColorStop(0.4, '#b0dcff');
+        ig.addColorStop(1, '#2997ff');
+        ctx.fillStyle = ig;
+        ctx.shadowBlur = 18; ctx.shadowColor = '#fff';
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBase(pos) {
+        const r = H * 0.048;
+
+        // shadow ellipse glow
+        ctx.save();
+        const sg = ctx.createRadialGradient(pos.x, pos.y + r * 0.3, 0, pos.x, pos.y, r * 3.2);
+        sg.addColorStop(0, 'rgba(41,151,255,0.18)');
+        sg.addColorStop(1, 'rgba(41,151,255,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.ellipse(pos.x, pos.y + r * 0.3, r * 3, r * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // rotating tick ring
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(T * 0.4);
+        ctx.strokeStyle = 'rgba(41,151,255,0.55)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 6]);
+        ctx.shadowBlur = 10; ctx.shadowColor = '#2997ff';
+        ctx.beginPath(); ctx.arc(0, 0, r * 2.0, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r * 1.65, Math.sin(a) * r * 1.65);
+          ctx.lineTo(Math.cos(a) * r * 2.2,  Math.sin(a) * r * 2.2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // platform disc
+        ctx.save();
+        const pg = ctx.createLinearGradient(pos.x - r, pos.y - r * 0.4, pos.x + r, pos.y + r * 0.4);
+        pg.addColorStop(0, 'rgba(0,18,50,0.97)');
+        pg.addColorStop(0.5, 'rgba(41,151,255,0.28)');
+        pg.addColorStop(1, 'rgba(0,18,50,0.97)');
+        ctx.fillStyle = pg;
+        ctx.strokeStyle = 'rgba(41,151,255,0.85)';
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 16; ctx.shadowColor = '#2997ff';
+        ctx.beginPath(); ctx.ellipse(pos.x, pos.y, r, r * 0.32, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawGripper(tip, prev) {
+        const dx = tip.x - prev.x, dy = tip.y - prev.y;
+        const angle = Math.atan2(dy, dx);
+        const open  = 0.28 + 0.22 * Math.sin(T * 0.75);
+        const gLen  = H * 0.044;
+
+        ctx.save();
+        ctx.translate(tip.x, tip.y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = '#a8dcff';
+        ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.shadowBlur = 12; ctx.shadowColor = '#2997ff';
+
+        [[open], [-open]].forEach(([a]) => {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * gLen, Math.sin(a) * gLen);
+          ctx.stroke();
+          ctx.fillStyle = '#2997ff';
+          ctx.shadowBlur = 18;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * gLen, Math.sin(a) * gLen, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function spawnParticle(pos) {
+        if (Math.random() > 0.42) return;
+        particles.push({
+          x: pos.x + (Math.random() - 0.5) * 8,
+          y: pos.y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -Math.random() * 1.6 - 0.3,
+          life: 1,
+          decay: 0.9 + Math.random() * 0.8,
+          size: Math.random() * 2.5 + 0.6,
+          blue: Math.random() > 0.5,
+        });
+      }
+
+      function updateParticles(dt) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt / p.decay;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vx *= 0.98;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function drawParticles() {
+        ctx.save();
+        particles.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life * 0.85);
+          ctx.fillStyle = p.blue ? '#2997ff' : '#a8dcff';
+          ctx.shadowBlur = 9; ctx.shadowColor = ctx.fillStyle;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        ctx.restore();
+      }
+
+      function drawEndCrosshair(pos) {
+        const s = 20, pulse = 0.55 + 0.45 * Math.sin(T * 5);
+        ctx.save();
+        ctx.strokeStyle = `rgba(41,151,255,${0.75 * pulse})`;
+        ctx.lineWidth = 1;
+        ctx.shadowBlur = 7; ctx.shadowColor = '#2997ff';
+        const gap = s * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(pos.x - s, pos.y); ctx.lineTo(pos.x - gap, pos.y);
+        ctx.moveTo(pos.x + gap, pos.y); ctx.lineTo(pos.x + s, pos.y);
+        ctx.moveTo(pos.x, pos.y - s); ctx.lineTo(pos.x, pos.y - gap);
+        ctx.moveTo(pos.x, pos.y + gap); ctx.lineTo(pos.x, pos.y + s);
+        ctx.stroke();
+        const br = 9;
+        ctx.strokeStyle = `rgba(41,151,255,${pulse})`;
+        ctx.lineWidth = 1.5;
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx, sy]) => {
+          ctx.beginPath();
+          ctx.moveTo(pos.x + sx * s, pos.y + sy * (s - br));
+          ctx.lineTo(pos.x + sx * s, pos.y + sy * s);
+          ctx.lineTo(pos.x + sx * (s - br), pos.y + sy * s);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Green pulsing target ring drawn at the mouse/touch position
+      function drawTarget(pos) {
+        const pulse = 0.5 + 0.5 * Math.sin(T * 9);
+        ctx.save();
+        ctx.strokeStyle = `rgba(48,209,88,${0.55 + 0.45 * pulse})`;
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 16; ctx.shadowColor = '#30d158';
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, 16, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = `rgba(48,209,88,${0.6 + 0.4 * pulse})`;
+        ctx.shadowBlur = 22;
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function panel(x, y, w, h) {
+        ctx.fillStyle = 'rgba(0,8,28,0.65)';
+        rRect(x - 10, y - 18, w, h, 8);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(41,151,255,0.18)';
+        ctx.lineWidth = 1; ctx.stroke();
+      }
+
+      function drawHUD(pts, angles) {
+        ctx.save();
+
+        // joint angle labels
+        ctx.font = '10px "Inter", monospace';
+        ctx.fillStyle = 'rgba(41,151,255,0.5)';
+        pts.slice(1).forEach((p, i) => {
+          const deg = (angles[i + 1] * 180 / Math.PI).toFixed(1);
+          ctx.fillText(`J${i + 1}  ${deg}°`, p.x + 15, p.y - 7);
+        });
+
+        // status panel (top-left)
+        panel(20, 80, 188, 106);
+        const blink = Math.sin(T * 4) > 0;
+        ctx.fillStyle = isDragging ? '#30d158' : (blink ? '#30d158' : 'rgba(48,209,88,0.35)');
+        ctx.font = 'bold 10px "Inter", monospace';
+        ctx.fillText(isDragging ? '● MANUAL CONTROL' : '● SYSTEM ONLINE', 20, 80);
+        ctx.font = '10px "Inter", monospace';
+        ctx.fillStyle = isDragging ? 'rgba(48,209,88,0.8)' : 'rgba(41,151,255,0.72)';
+        ctx.fillText(isDragging ? 'MODE : MANUAL IK  ' : 'MODE : AUTONOMOUS', 20, 98);
+        ctx.fillText('DOF  : 6-AXIS', 20, 114);
+        ctx.fillText(`TIME : ${T.toFixed(2)}s`, 20, 130);
+        ctx.fillStyle = 'rgba(255,159,10,0.75)';
+        ctx.fillText('PREC : ±0.12 mm', 20, 148);
+
+        // coordinate panel (bottom-right)
+        const tip = pts[pts.length - 1], base = pts[0];
+        const rx = ((tip.x - base.x) / H * 100).toFixed(1);
+        const ry = (-(tip.y - base.y) / H * 100).toFixed(1);
+        const px = W - 162, py = H - 98;
+        panel(px, py, 162, 84);
+        ctx.fillStyle = 'rgba(41,151,255,0.5)';
+        ctx.font = 'bold 10px "Inter", monospace';
+        ctx.fillText('END EFFECTOR', px, py);
+        ctx.font = '10px "Inter", monospace';
+        ctx.fillStyle = 'rgba(41,151,255,0.82)';
+        ctx.fillText(`X : ${rx} mm`, px, py + 18);
+        ctx.fillText(`Y : ${ry} mm`, px, py + 34);
+        ctx.fillText('Z : 0.00 mm',   px, py + 50);
+
+        // Drag hint (fades out once user has interacted)
+        if (!isDragging && ikBlend < 0.05) {
+          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.font = '11px "Inter", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Click & drag to control the arm', W / 2, H - 16);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.restore();
+      }
+
+      // ── Mouse & Touch input ──
+      function getCanvasPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const src  = e.touches ? e.touches[0] : e;
+        return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+      }
+
+      canvas.addEventListener('mousedown', e => {
+        isDragging  = true;
+        mouseTarget = getCanvasPos(e);
+        canvas.style.cursor = 'grabbing';
+      });
+      canvas.addEventListener('mousemove', e => {
+        if (isDragging) mouseTarget = getCanvasPos(e);
+      });
+      canvas.addEventListener('mouseup',    () => { isDragging = false; canvas.style.cursor = 'grab'; });
+      canvas.addEventListener('mouseleave', () => { isDragging = false; canvas.style.cursor = 'grab'; });
+
+      canvas.addEventListener('touchstart', e => {
+        e.preventDefault(); isDragging = true; mouseTarget = getCanvasPos(e);
+      }, { passive: false });
+      canvas.addEventListener('touchmove', e => {
+        e.preventDefault(); if (isDragging) mouseTarget = getCanvasPos(e);
+      }, { passive: false });
+      canvas.addEventListener('touchend', () => { isDragging = false; });
+
+      // ── Main animation loop ──
+      function frame(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+        T += dt;
+
+        // Blend factor: snap to IK when dragging, drift back when released
+        ikBlend = isDragging
+          ? Math.min(1, ikBlend + dt * 6.0)
+          : Math.max(0, ikBlend - dt * 2.5);
+
+        ctx.clearRect(0, 0, W, H);
+
+        const bg = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.72);
+        bg.addColorStop(0, 'rgba(0,7,22,1)');
+        bg.addColorStop(1, 'rgba(0,0,0,1)');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+        drawGrid();
+        drawFloor();
+        drawScan();
+
+        // Autonomous pose (always computed so transition is smooth)
+        const autoAngles = getAngles(T);
+        const autoPts    = getPositions(autoAngles);
+
+        let pts;
+        if (ikBlend > 0 && mouseTarget) {
+          const base    = autoPts[0];
+          const lengths = arm.slice(1).map(j => j.len * H);
+          const ikPts   = fabrik(base, lengths, mouseTarget, prevPts || autoPts);
+          // Lerp between autonomous and IK
+          pts = autoPts.map((ap, i) => ({
+            x: ap.x + (ikPts[i].x - ap.x) * ikBlend,
+            y: ap.y + (ikPts[i].y - ap.y) * ikBlend,
+          }));
+        } else {
+          pts = autoPts;
+        }
+        prevPts = pts.map(p => ({ ...p }));
+
+        const angles = positionsToAngles(pts);
+
+        for (let i = 0; i < pts.length - 1; i++) drawSegment(pts[i], pts[i + 1], i);
+        drawBase(pts[0]);
+        for (let i = 1; i < pts.length; i++) drawJoint(pts[i], i);
+        drawGripper(pts[pts.length - 1], pts[pts.length - 2]);
+
+        if (mouseTarget && ikBlend > 0.01) drawTarget(mouseTarget);
+
+        spawnParticle(pts[pts.length - 1]);
+        updateParticles(dt);
+        drawParticles();
+
+        drawEndCrosshair(pts[pts.length - 1]);
+        drawHUD(pts, angles);
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+
+    // Nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(0,0,0,0.9)'
+        : 'rgba(0,0,0,0.72)';
+    }, { passive: true });
+  </script>
+</body>
+</html>
